@@ -1,38 +1,44 @@
+# https://github.com/AmxriMcNab/Lab-11---A.M--.git
+# Partner 1: Amari McNab
+# Partner 2: Amari McNab
+
 import unittest
-from calculator import *
-import math
+from calculator import add, subtract, mul, div, logarithm, exp, square_root, hypotenuse
 
 class TestCalculator(unittest.TestCase):
 
-    ######## Partner 1
-    def test_multiply(self): # 3 assertions
-        self.assertEqual(mul(2, 3), 6)
-        self.assertEqual(mul(-2, 3), -6)
-        self.assertEqual(mul(0, 10), 0)
+    def test_add(self):
+        self.assertEqual(add(2, 3), 5)
 
-    def test_divide(self): # 3 assertions
-        self.assertEqual(div(2, 4), 2)
-        self.assertEqual(div(-3, 6), -2)
+    def test_subtract(self):
+        self.assertEqual(subtract(5, 3), 2)
+
+    def test_multiply(self):
+        self.assertEqual(mul(3, 4), 12)
+
+    def test_divide_by_zero(self):
+        with self.assertRaises(ZeroDivisionError):
+            div(5, 0)
+
+    def test_divide(self):
         self.assertAlmostEqual(div(2, 0.5), 4)
 
-    ######## Partner 2
-    # they fill theirs
+    def test_logarithm(self):
+        self.assertAlmostEqual(logarithm(2, 8), 3.0)
 
-    ######## Partner 1
-    def test_log_invalid_argument(self): # 1 assertion
+    def test_log_invalid_argument(self):
         with self.assertRaises(ValueError):
-            log(-10, 10)
-
-    def test_hypotenuse(self): # 3 assertions
-        self.assertAlmostEqual(hypotenuse(3, 4), 5)
-        self.assertAlmostEqual(hypotenuse(5, 12), 13)
-        self.assertAlmostEqual(hypotenuse(8, 15), 17)
-
-    def test_sqrt(self): # 3 assertions
+            logarithm(1, 10)
         with self.assertRaises(ValueError):
-            square_root(-4)
-        self.assertAlmostEqual(square_root(9), 3)
-        self.assertAlmostEqual(square_root(0), 0)
+            logarithm(2, -5)
 
-if __name__ == "__main__":
+    def test_hypotenuse(self):
+        self.assertAlmostEqual(hypotenuse(3, 4), 5.0)
+
+    def test_sqrt(self):
+        self.assertAlmostEqual(square_root(16), 4.0)
+        with self.assertRaises(ValueError):
+            square_root(-9)
+
+if __name__ == '__main__':
     unittest.main()
